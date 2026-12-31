@@ -44,3 +44,12 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     }), { threshold: 1 });
     document.querySelectorAll('#about [data-n]').forEach(el => io.observe(el));
 }
+
+// Mobile menu button
+(() => {
+    const btn = document.querySelector('.burger'), nav = document.querySelector('body>header nav');
+    const set = open => { nav.classList.toggle('show', open); btn.setAttribute('aria-expanded', open) };
+    btn.onclick = () => set(!nav.classList.contains('show'));
+    nav.addEventListener('click', ev => { if (ev.target.closest('a')) set(false) });
+    addEventListener('keydown', ev => { if (ev.key === 'Escape') set(false) });
+})();
